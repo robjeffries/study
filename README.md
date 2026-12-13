@@ -45,7 +45,7 @@ Pay-per-use, with no subscription. At one person's usage, expect well under US$1
 
 ### One-time setup
 
-You need the AWS CLI signed in to your account, Go 1.24+, Node.js 22+, and the CDK CLI (`npm i -g aws-cdk`).
+You need the AWS CLI signed in to your account, Go 1.26+, Node.js 22+, and the CDK CLI (`npm i -g aws-cdk`).
 
 1. **Fill in `infra/cdk.json`:**
    - `domainName`: for example `study.yourdomain.com`.
