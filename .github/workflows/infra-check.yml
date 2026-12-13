@@ -48,6 +48,24 @@ jobs:
           -c hostedZoneName=ci-check.net
           -c adminEmail=ci@ci-check.net
 
+      - name: Fail if go.sum is missing or out of date
+        run: |
+          if ! git diff --quiet -- go.sum || [ -n "$(git ls-files --others --exclude-standard go.sum)" ]; then
+            echo "::error::go.sum is missing or stale. Run 'go mod tidy' in infra/ and commit go.sum. Expected contents:"
+            cat go.sum
+            exit 1
+          fi
+
+      - name: Template summary
+        run: |
+          t=cdk.out/StudySite.template.json
+          echo "Resources by type:"
+          jq -r '.Resources[].Type' "$t" | sort | uniq -c
+          echo "Edge association:"
+          jq -c '.Resources[] | select(.Type=="AWS::CloudFront::Distribution") | .Properties.DistributionConfig.DefaultCacheBehavior.LambdaFunctionAssociations' "$t"
+          echo "Deploy role trust condition:"
+          jq -c '.Resources | to_entries[] | select(.key|startswith("GitHubDeployRole")) | .value.Properties.AssumeRolePolicyDocument.Statement[]?.Condition' "$t"
+
       - name: Keep go.sum and the template
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
