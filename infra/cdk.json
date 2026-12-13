@@ -1,0 +1,15 @@
+{
+  "app": "go mod download && go run .",
+  "build": "cd edge-auth && npm ci --no-audit --no-fund && npm run build",
+  "context": {
+    "domainName": "study.example.com",
+    "hostedZoneId": "",
+    "hostedZoneName": "",
+    "certificateArn": "",
+    "adminEmail": "you@example.com",
+    "authDomainPrefix": "robjeffries-study",
+    "githubRepo": "robjeffries/study",
+    "githubBranch": "main",
+    "githubOidcProviderArn": ""
+  }
+}
